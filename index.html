@@ -177,6 +177,31 @@ body{
 .undo:active{background:#EDF0F2}
 .undo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .row.done{opacity:.45;background:#F4F6F7}
+details.howto{background:var(--card);border:1px solid var(--line);border-radius:4px;
+  margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+details.howto > summary{
+  font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;font-size:19px;
+  font-weight:700;padding:10px 14px 9px;cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:8px}
+details.howto > summary::-webkit-details-marker{display:none}
+details.howto > summary::after{content:"abrir";margin-left:auto;font-family:var(--mono);
+  font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:500;text-transform:none}
+details.howto[open] > summary::after{content:"fechar"}
+details.howto[open] > summary{border-bottom:1px solid var(--line-soft)}
+details.howto:focus-within > summary{outline:2px solid var(--ink);outline-offset:-2px}
+.howto ol{margin:0;padding:0;list-style:none;counter-reset:h}
+.howto ol > li{counter-increment:h;display:grid;grid-template-columns:24px 1fr;gap:10px;
+  padding:11px 14px;border-top:1px solid var(--line-soft)}
+.howto ol > li:first-child{border-top:none}
+.howto ol > li::before{content:counter(h);font-family:var(--mono);font-size:12px;font-weight:700;
+  color:#fff;background:var(--board);border-radius:3px;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.howto h4{margin:0 0 2px;font-size:14px;font-weight:700}
+.howto p{margin:0;font-size:13px;line-height:1.5;color:#38434B}
+.howto .key{padding:11px 14px;border-top:1px solid var(--line-soft);background:#F5F7F8}
+.howto .key dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:baseline}
+.howto .key dt{margin:0}
+.howto .key dd{margin:0;font-size:12.5px;line-height:1.4;color:#38434B}
 .hide{display:none}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:620px){
@@ -665,6 +690,28 @@ function render(){
   const nAll  = day.atts.length;
 
   let html = "";
+
+
+  html += '<details class="howto"><summary>Como usar</summary>'
+    + '<ol>'
+    + '<li><div><h4>Escolha o dia na barra de cima</h4><p>As cinco abas seguem a ordem da viagem. Tudo abaixo muda junto: o plano, as atrações e os avisos daquele parque.</p></div></li>'
+    + '<li><div><h4>Toque em Atualizar filas ao chegar</h4><p>Busca a espera real de cada brinquedo. Repita a cada 30 ou 40 minutos, e sempre que sair de uma fila. Sem internet o app não quebra: usa a média de setembro e avisa no canto direito.</p></div></li>'
+    + '<li><div><h4>Siga o bloco Vá agora</h4><p>São as cinco próximas paradas, em ordem. O cálculo pesa quatro coisas: o quanto vocês querem a atração, a fila no momento, a caminhada até lá e a hora do dia. Por isso o Seven Dwarfs aparece em primeiro às 9h e some do topo às 15h.</p></div></li>'
+    + '<li><div><h4>Leia a plaquinha âmbar</h4><p>É a espera em minutos. Número amarelo é dado ao vivo; cinza com "est." é estimativa. A setinha embaixo compara com a média histórica: ▼ 20 significa que hoje está 20 minutos melhor que o normal — aproveite.</p></div></li>'
+    + '<li><div><h4>Marque o quadradinho ao sair do brinquedo</h4><p>O item desce riscado para o fim da lista e a ordem se refaz sem ele. Não apaga nada: desmarque e ele volta. O botão Desmarcar tudo zera o dia inteiro.</p></div></li>'
+    + '<li><div><h4>Confira o Horário fixo à parte</h4><p>Shows e fogos não têm fila, têm horário. O app lista quais são, mas o horário do dia sai no My Disney Experience ou no Universal Orlando Resort app. Confirme de manhã.</p></div></li>'
+    + '<li><div><h4>Use o Plano do dia como base</h4><p>É o roteiro pensado com antecedência, hora a hora. Quando estiverem cansados demais para decidir, sigam ele. Quando a fila estiver diferente do previsto, sigam o Vá agora.</p></div></li>'
+    + '</ol>'
+    + '<div class="key"><dl>'
+    + '<dt><span class="chip pay">LL Multi</span></dt><dd>Lightning Lane Multi Pass — incluído se comprarem o passe do dia na Disney.</dd>'
+    + '<dt><span class="chip pay">LL Single</span></dt><dd>Cobrado por atração, à parte do Multi Pass. TRON, Seven Dwarfs e Guardians.</dd>'
+    + '<dt><span class="chip pay">Express</span></dt><dd>Aceita o Universal Express Pass, se vocês comprarem.</dd>'
+    + '<dt><span class="chip no">Sem Express</span></dt><dd>Não existe fila paga. Só chegando cedo ou no fim da noite.</dd>'
+    + '<dt><span class="chip">single rider 15m</span></dt><dd>Fila de passageiro solteiro, quando o parque informa. Separa o grupo, mas costuma cortar 60% da espera.</dd>'
+    + '<dt><span class="board" style="min-width:0;padding:2px 6px"><span class="n" style="font-size:14px">45</span></span></dt><dd>Espera ao vivo, em minutos.</dd>'
+    + '<dt><span class="board est" style="min-width:0;padding:2px 6px"><span class="n" style="font-size:14px">45</span></span></dt><dd>Estimativa pela média de setembro, ajustada para a hora do dia.</dd>'
+    + '<dt><span class="board shut" style="min-width:0;padding:2px 6px"><span class="n" style="font-size:11px">PARADO</span></span></dt><dd>Atração quebrada ou fechada agora. Volte a atualizar mais tarde.</dd>'
+    + '</dl></div></details>';
 
   // cabeçalho do dia
   html += '<section class="panel dayhead"><div class="body">'
