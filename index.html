@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roteiro Orlando · 18–22 set 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#DCE1E4;
+  --card:#FFFFFF;
+  --line:#BFC7CD;
+  --line-soft:#E1E6E9;
+  --ink:#0F1519;
+  --muted:#5C6870;
+  --board:#14181C;
+  --amber:#FFC12E;
+  --danger:#A82D22;
+  --ok:#1B7048;
+  --accent:#1B8E7A;
+  --shadow:0 1px 0 rgba(15,21,25,.06), 0 2px 8px rgba(15,21,25,.06);
+  --disp:"Barlow Condensed", "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:64px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+
+/* ---------- masthead ---------- */
+.mast{
+  background:var(--board);
+  color:#fff;
+  border-bottom:3px solid var(--amber);
+}
+.mast .wrap{padding-top:14px;padding-bottom:12px}
+.kicker{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+}
+.mast h1{
+  font-family:var(--disp);font-weight:700;font-size:34px;line-height:.98;
+  margin:4px 0 2px;letter-spacing:-.005em;text-transform:uppercase;
+}
+.mast .sub{font-size:12.5px;color:#9AA5AD;margin:0}
+
+/* ---------- sticky control bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(220,225,228,.94);
+  backdrop-filter:saturate(160%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar .wrap{padding-top:8px;padding-bottom:8px}
+.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;min-width:66px;padding:6px 9px 7px;
+  border:1px solid var(--line);border-radius:3px;background:var(--card);
+  cursor:pointer;text-align:left;font-family:var(--body);color:var(--ink);
+  border-left:4px solid var(--tabc,#999);
+  transition:transform .1s ease;
+}
+.tab:active{transform:scale(.97)}
+.tab b{display:block;font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.1}
+.tab span{display:block;font-size:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.tab[aria-selected="true"]{background:var(--board);color:#fff;border-color:var(--board);border-left-color:var(--tabc)}
+.tab[aria-selected="true"] span{color:#9AA5AD}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+.refresh{
+  flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 14px;border:none;border-radius:3px;
+  background:var(--board);color:var(--amber);
+  font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;
+}
+.refresh:disabled{opacity:.55;cursor:progress}
+.refresh:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:0 0 auto}
+.refresh.loading .dot{animation:pulse .8s infinite ease-in-out}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.stamp{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;line-height:1.25;flex:0 0 auto;max-width:44%}
+.stamp em{font-style:normal;color:var(--danger);font-weight:600}
+
+/* ---------- generic blocks ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+.panel > h2{
+  font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;
+  font-size:19px;font-weight:700;margin:0;padding:10px 14px 9px;
+  border-bottom:1px solid var(--line-soft);
+  display:flex;align-items:baseline;gap:8px;
+}
+.panel > h2 small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:500;text-transform:none}
+.panel .body{padding:12px 14px}
+
+.dayhead{border-left:5px solid var(--accent)}
+.dayhead .body{padding-top:11px}
+.dayhead .park{font-family:var(--disp);font-size:27px;font-weight:700;text-transform:uppercase;line-height:1;margin:0}
+.dayhead .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:0 0 5px}
+.dayhead .hours{font-family:var(--mono);font-size:12.5px;margin:6px 0 0;color:var(--ink)}
+
+.flag{display:flex;gap:9px;padding:9px 11px;border-radius:3px;margin-top:9px;font-size:13.5px;line-height:1.45}
+.flag b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--mono)}
+.flag.warn{background:#FBEEEC;border-left:3px solid var(--danger)}
+.flag.warn b{color:var(--danger)}
+.flag.tip{background:#ECF4F1;border-left:3px solid var(--ok)}
+.flag.tip b{color:var(--ok)}
+
+/* ---------- attraction rows ---------- */
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;
+  padding:9px 14px;border-top:1px solid var(--line-soft)}
+.row:first-child{border-top:none}
+.row.done .nm{text-decoration:line-through}
+.rank{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--muted);text-align:center}
+.rank.top{color:var(--ink)}
+.nm{font-weight:600;font-size:14.5px;line-height:1.25;display:block}
+.meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:1px 5px;border-radius:2px;background:#EDF0F2;color:#414D55;white-space:nowrap}
+.chip.pay{background:#F3E7CC;color:#7A5A12}
+.chip.no{background:#F6E2DF;color:#8B2A20}
+.why{font-size:11.5px;color:var(--muted);margin-top:3px;font-style:italic}
+
+/* signature: the wait board */
+.board{
+  background:var(--board);border-radius:3px;padding:4px 7px 3px;min-width:56px;
+  text-align:center;font-family:var(--mono);
+}
+.board .n{display:block;font-size:19px;font-weight:700;color:var(--amber);line-height:1.05;
+  font-variant-numeric:tabular-nums}
+.board .u{display:block;font-size:8.5px;letter-spacing:.1em;color:#78838B;text-transform:uppercase}
+.board.est .n{color:#8E97A0}
+.board.shut .n{color:#D06254;font-size:13px;padding:3px 0}
+.board .delta{display:block;font-size:9px;font-weight:600;letter-spacing:.02em}
+.delta.up{color:#E58A7E}
+.delta.down{color:#7FCFA4}
+
+.tick{appearance:none;width:20px;height:20px;border:1.5px solid var(--line);border-radius:3px;
+  background:var(--card);cursor:pointer;flex:0 0 auto;position:relative}
+.tick:checked{background:var(--ok);border-color:var(--ok)}
+.tick:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rowend{display:flex;align-items:center;gap:9px}
+
+/* ---------- schedule ---------- */
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:8px 14px;border-top:1px solid var(--line-soft)}
+.sched li:first-child{border-top:none}
+.sched time{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);padding-top:1px}
+.sched p{margin:0;font-size:13.5px;line-height:1.45}
+.sched p b{font-weight:600}
+
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.note code{font-family:var(--mono);font-size:11px;background:#EDF0F2;padding:1px 4px;border-radius:2px}
+.foot{padding:16px 0 8px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.foot a{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px}
+.undo{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);border-radius:3px;
+  background:var(--card);color:var(--muted);cursor:pointer;font-weight:600}
+.undo:active{background:#EDF0F2}
+.undo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row.done{opacity:.45;background:#F4F6F7}
+.hide{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:620px){
+  body{font-size:15.5px}
+  .mast h1{font-size:44px}
+  .row{grid-template-columns:30px 1fr auto}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Orlando · 18–22 setembro 2026 · base Turkey Lake Rd</p>
+    <h1>Plano de Parques</h1>
+    <p class="sub">Ordem recalculada com a fila real de cada brinquedo. Toque em <b>Atualizar filas</b>. Marcar como feito não apaga nada — o item desce riscado e volta se desmarcar.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="actions">
+      <button class="refresh" id="btnRefresh"><span class="dot"></span><span id="btnLabel">Atualizar filas</span></button>
+      <div class="stamp" id="stamp">sem dados ao vivo<br>usando médias de setembro</div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<div class="wrap">
+  <p class="foot">
+    Filas ao vivo via <a href="https://themeparks.wiki" target="_blank" rel="noopener">ThemeParks.wiki</a> (dados não oficiais, atualizados a cada ~5 min).
+    Sem internet, o app usa a <b>média histórica de setembro</b> de cada atração e o roteiro continua funcionando.
+    Horários de parque, Lightning Lane e Express mudam — confirme no My Disney Experience e no Universal Orlando Resort app na véspera.
+  </p>
+</div>
+
+<script>
+/* =========================================================================
+   DADOS DO ROTEIRO
+   hist = mediana típica de espera em setembro (min), usada como plano B
+   prio = valor da atração para vocês, 1 a 10
+   win  = janela ideal: 'cedo' | 'noite' | null
+   zona = usada para estimar deslocamento a pé
+   ========================================================================= */
+const DAYS = [
+{
+  id:"d18", date:"2026-09-18", dow:"Sexta-feira", label:"EPCOT", accent:"#1B8E7A",
+  park:"EPCOT", hours:"Previsto 9h00 – 21h00 · Luminous ~20h55",
+  parks:[{dest:"walt disney world", name:"epcot"}],
+  flags:[
+    {k:"warn", t:"Sexta é dia de festa no Magic Kingdom", d:"Por isso o MK saiu daqui e foi para sábado. Hoje é EPCOT."},
+    {k:"tip", t:"Food &amp; Wine em andamento", d:"Barracas abrem ~11h. Coma nas barracas em vez de restaurante: mais barato, mais rápido e é o ponto alto do parque."},
+    {k:"tip", t:"Saída de casa 7h50", d:"~20 min de carro + estacionamento e segurança. Estar na catraca 8h30 para o parque abrir 9h."}
+  ],
+  sched:[
+    {t:"7h50", p:"<b>Sair.</b> Turkey Lake Rd → EPCOT pela I-4 oeste, ~20 min. Estacionamento US$ 30."},
+    {t:"8h30", p:"<b>Catraca.</b> Fila de entrada anda a partir de 8h30-8h45."},
+    {t:"9h00", p:"<b>Test Track</b> primeiro (fila cresce mais rápido que a do Guardians)."},
+    {t:"9h45", p:"<b>Guardians of the Galaxy</b> — se comprou Lightning Lane Single, use aqui."},
+    {t:"10h30", p:"<b>Soarin' Across America</b> + Living with the Land (fila curta, ar-condicionado)."},
+    {t:"11h30", p:"<b>Frozen Ever After</b> na Noruega, antes do pico do World Showcase."},
+    {t:"12h15", p:"<b>Almoço nas barracas</b> do Food &amp; Wine. Comece pela França/Itália."},
+    {t:"14h00", p:"<b>Remy's Ratatouille</b> — pico do dia, mas com fila coberta."},
+    {t:"15h00", p:"<b>Volta para casa</b> ou pausa longa no Mexico Pavilion (Gran Fiesta + frio + margarita)."},
+    {t:"17h00", p:"<b>Spaceship Earth</b> e Mission: SPACE, que esvaziam no fim da tarde."},
+    {t:"18h30", p:"<b>Jantar de barraca</b> caminhando o World Showcase no sentido horário."},
+    {t:"20h20", p:"<b>Pegar lugar para o Luminous</b> — margem entre México e Noruega tem visão boa e saída rápida."},
+    {t:"21h10", p:"<b>Saída.</b> Deixe a multidão passar 15 min; ~25 min até em casa."}
+  ],
+  atts:[
+    {n:"Test Track",                     z:"World Discovery", prio:9, hist:70, win:"cedo", tag:"LL Multi T1", m:"test track"},
+    {n:"Guardians of the Galaxy: Cosmic Rewind", z:"World Discovery", prio:10, hist:65, tag:"LL Single", m:"cosmic rewind"},
+    {n:"Remy's Ratatouille Adventure",   z:"World Showcase",  prio:8, hist:55, tag:"LL Multi T1", m:"ratatouille"},
+    {n:"Frozen Ever After",              z:"World Showcase",  prio:8, hist:55, tag:"LL Multi T1", m:"frozen ever after"},
+    {n:"Soarin' Across America",         z:"World Nature",    prio:8, hist:45, tag:"LL Multi", m:"soarin"},
+    {n:"Spaceship Earth",                z:"World Celebration",prio:6, hist:25, win:"noite", tag:"LL Multi", m:"spaceship earth"},
+    {n:"Mission: SPACE",                 z:"World Discovery", prio:5, hist:25, tag:"LL Multi", m:"mission space"},
+    {n:"Living with the Land",           z:"World Nature",    prio:5, hist:20, tag:"LL Multi", m:"living with the land"},
+    {n:"The Seas with Nemo &amp; Friends",   z:"World Nature",    prio:4, hist:15, tag:"LL Multi", m:"seas with nemo"},
+    {n:"Journey Into Imagination",       z:"World Nature",    prio:3, hist:15, tag:"LL Multi", m:"imagination"},
+    {n:"Gran Fiesta Tour (México)",      z:"World Showcase",  prio:4, hist:12, m:"gran fiesta"},
+    {fixed:true, n:"Luminous — The Symphony of Us",  z:"World Showcase",  prio:9, hist:0, win:"noite", tag:"Show 20h55", m:"luminous"}
+  ]
+},
+{
+  id:"d19", date:"2026-09-19", dow:"Sábado", label:"Magic Kingdom", accent:"#4257C4",
+  park:"Magic Kingdom", hours:"Previsto 9h00 – 22h00 · Happily Ever After ~21h20",
+  parks:[{dest:"walt disney world", name:"magic kingdom"}],
+  flags:[
+    {k:"tip", t:"Único dia da viagem com o MK aberto até de noite", d:"18, 20 e 22/09 têm festa de Halloween e o parque fecha às 18h para quem não tem ingresso da festa. Sábado 19 não tem festa."},
+    {k:"warn", t:"Sábado é o dia mais cheio da semana", d:"Compense com chegada cedo: quem entra às 9h faz 4 brinquedos até as 11h. Quem entra às 11h faz 4 o dia inteiro."},
+    {k:"warn", t:"Saída de casa 7h15 — o MK é o parque mais demorado de acessar", d:"Estacionamento fica no TTC e ainda tem monorail ou barco até a entrada. Some 40 min só nisso."}
+  ],
+  sched:[
+    {t:"7h15", p:"<b>Sair.</b> ~25 min até o Transportation &amp; Ticket Center."},
+    {t:"7h50", p:"<b>TTC.</b> Estacione e pegue o <b>barco</b> se a fila do monorail estiver grande — costuma ser mais rápido."},
+    {t:"8h25", p:"<b>Main Street.</b> Deixam entrar antes das 9h e liberam a Cinderella Castle no horário."},
+    {t:"9h00", p:"<b>Seven Dwarfs Mine Train</b> a pé, direto. É a fila que mais cresce no parque."},
+    {t:"9h35", p:"<b>Peter Pan's Flight</b> — segundo maior gargalo, e fica ao lado."},
+    {t:"10h05", p:"<b>TRON Lightcycle / Run</b>. Se comprou Lightning Lane Single, aqui é o melhor uso."},
+    {t:"10h45", p:"<b>Space Mountain</b> + PeopleMover para respirar."},
+    {t:"11h45", p:"<b>Tiana's Bayou Adventure</b> e <b>Big Thunder</b> na Frontierland."},
+    {t:"13h00", p:"<b>Almoço.</b> Columbia Harbour House (fica no andar de cima, quase sempre vazio)."},
+    {t:"14h00", p:"<b>Pirates</b>, <b>Haunted Mansion</b> e <b>Jungle Cruise</b> — bloco Adventureland/Liberty Square."},
+    {t:"15h30", p:"<b>Pausa.</b> Carousel of Progress ou Tiki Room: 20 min sentado no ar-condicionado. Não pule isso."},
+    {t:"16h30", p:"<b>Fantasyland leve:</b> small world, Little Mermaid, Winnie the Pooh."},
+    {t:"18h00", p:"<b>Jantar</b> e volta às filas grandes — elas caem bastante entre 18h e 19h30."},
+    {t:"20h45", p:"<b>Lugar para o Happily Ever After.</b> Não precisa ser na frente do castelo: perto do Casey's dá visão limpa dos projetores."},
+    {t:"21h40", p:"<b>Truque de saída:</b> entre numa fila da Fantasyland durante o show. Ou espere 30 min — o TTC vira um funil."}
+  ],
+  atts:[
+    {n:"Seven Dwarfs Mine Train",        z:"Fantasyland",   prio:9, hist:70, win:"cedo", tag:"LL Single", m:"seven dwarfs"},
+    {n:"TRON Lightcycle / Run",          z:"Tomorrowland",  prio:9, hist:70, tag:"LL Single", m:"tron"},
+    {n:"Peter Pan's Flight",             z:"Fantasyland",   prio:7, hist:55, win:"cedo", tag:"LL Multi T1", m:"peter pan"},
+    {n:"Tiana's Bayou Adventure",        z:"Frontierland",  prio:8, hist:60, tag:"LL Multi T1", m:"tiana"},
+    {n:"Space Mountain",                 z:"Tomorrowland",  prio:8, hist:50, tag:"LL Multi", m:"space mountain"},
+    {n:"Big Thunder Mountain Railroad",  z:"Frontierland",  prio:8, hist:45, tag:"LL Multi", m:"big thunder"},
+    {n:"Jungle Cruise",                  z:"Adventureland", prio:7, hist:45, tag:"LL Multi", m:"jungle cruise"},
+    {n:"Haunted Mansion",                z:"Liberty Square",prio:8, hist:40, tag:"LL Multi", m:"haunted mansion"},
+    {n:"Pirates of the Caribbean",       z:"Adventureland", prio:7, hist:30, tag:"LL Multi", m:"pirates of the caribbean"},
+    {n:"Buzz Lightyear's Space Ranger Spin", z:"Tomorrowland", prio:6, hist:45, tag:"LL Multi", m:"buzz lightyear"},
+    {n:"Under the Sea — Little Mermaid", z:"Fantasyland",   prio:4, hist:20, tag:"LL Multi", m:"under the sea"},
+    {n:"it's a small world",             z:"Fantasyland",   prio:5, hist:20, tag:"LL Multi", m:"small world"},
+    {n:"The Many Adventures of Winnie the Pooh", z:"Fantasyland", prio:4, hist:30, tag:"LL Multi", m:"winnie the pooh"},
+    {n:"Mad Tea Party",                  z:"Fantasyland",   prio:3, hist:18, tag:"LL Multi", m:"mad tea"},
+    {n:"Dumbo the Flying Elephant",      z:"Fantasyland",   prio:4, hist:20, tag:"LL Multi", m:"dumbo"},
+    {n:"Astro Orbiter",                  z:"Tomorrowland",  prio:3, hist:30, m:"astro orbiter"},
+    {n:"PeopleMover",                    z:"Tomorrowland",  prio:5, hist:15, m:"peoplemover"},
+    {n:"Carousel of Progress",           z:"Tomorrowland",  prio:4, hist:10, m:"carousel of progress"},
+    {n:"Enchanted Tiki Room",            z:"Adventureland", prio:4, hist:10, m:"tiki room"},
+    {fixed:true, n:"Happily Ever After",             z:"Main Street",   prio:9, hist:0, win:"noite", tag:"Show 21h20", m:"happily ever after"}
+  ]
+},
+{
+  id:"d20", date:"2026-09-20", dow:"Domingo", label:"Descanso + Springs", accent:"#B4763A",
+  park:"Manhã livre · Disney Springs à tarde", hours:"Disney Springs 10h00 – 23h00 · estacionamento grátis",
+  parks:[],
+  flags:[
+    {k:"tip", t:"Dia certo no lugar certo", d:"Domingo é dia de festa no MK e de Halloween Horror Nights na Universal — os dois parques ficariam mais caros e mais cheios. Descansar hoje é a jogada."},
+    {k:"tip", t:"Manhã: piscina, lavar roupa, mercado", d:"Publix na Turkey Lake / Sand Lake Rd para água, café da manhã e lanches dos próximos dois dias. Economiza fácil US$ 40/dia dentro dos parques."},
+    {k:"warn", t:"Reserve o jantar com antecedência", d:"Domingo à noite o Disney Springs lota. Sem reserva, a espera passa de 90 min nos restaurantes bons."}
+  ],
+  sched:[
+    {t:"manhã", p:"<b>Dormir até tarde.</b> Vocês terão feito ~30 km a pé em dois dias — este dia existe para isso funcionar."},
+    {t:"10h30", p:"<b>Publix</b> (Sand Lake Rd) e/ou <b>Premium Outlets Vineland</b>, que fica a 10 min do Springs se quiserem compras."},
+    {t:"14h00", p:"<b>Disney Springs.</b> Estacione no <b>Orange Garage</b>, nível 4-5, lado Town Center — é o mais perto da parte boa."},
+    {t:"14h30", p:"<b>The Landing:</b> The Boathouse (peça o passeio de Amphicar se quiser o clássico), Jock Lindsey's."},
+    {t:"16h00", p:"<b>Compras:</b> World of Disney (a maior loja Disney do mundo), UNIQLO, Zara, Lego Store."},
+    {t:"18h00", p:"<b>Jantar reservado.</b> Boa relação preço/qualidade: Chef Art Smith's Homecomin', Wine Bar George, Morimoto Asia, City Works."},
+    {t:"20h00", p:"<b>Sobremesa:</b> Gideon's Bakehouse (o cookie de meio quilo) ou Amorette's. Fila do Gideon's é virtual pelo app."},
+    {t:"21h30", p:"<b>Voltar cedo.</b> Amanhã é o dia mais longo da viagem — Universal e Islands no mesmo dia."}
+  ],
+  atts:[]
+},
+{
+  id:"d21", date:"2026-09-21", dow:"Segunda-feira", label:"Universal + Islands", accent:"#C0442E",
+  park:"Universal Studios Florida + Islands of Adventure", hours:"Previsto 9h00 – 21h00 (sem Horror Nights hoje)",
+  parks:[{dest:"universal orlando", name:"universal studios florida"},{dest:"universal orlando", name:"islands of adventure"}],
+  flags:[
+    {k:"tip", t:"Segunda é o melhor dia possível para isso", d:"O Halloween Horror Nights roda de quarta a domingo em setembro. Nas noites de HHN o Universal Studios fecha às 17h-18h. Segunda-feira ele fica aberto até 21h — é o que torna os dois parques em um dia viável."},
+    {k:"warn", t:"Precisa ser ingresso Park-to-Park", d:"Sem ele vocês não entram nos dois parques no mesmo dia e não podem pegar o Hogwarts Express, que é metade da graça do Harry Potter."},
+    {k:"warn", t:"Hagrid's não aceita Express", d:"É a maior fila do complexo. Só tem dois jeitos: primeiro brinquedo do dia, ou na última hora antes de fechar."},
+    {k:"tip", t:"Vocês estão a 10 min de carro", d:"Estacione no garage central (Universal Blvd). Prefira o <b>Preferred</b> — corta ~10 min de caminhada nos dois sentidos, o que no fim do dia vale muito."}
+  ],
+  sched:[
+    {t:"7h50", p:"<b>Sair.</b> ~12 min. Estacionamento abre bem antes do parque."},
+    {t:"8h15", p:"<b>Portaria do Islands of Adventure.</b> Entre por aqui, não pelo Universal Studios."},
+    {t:"9h00", p:"<b>Hagrid's Magical Creatures Motorbike Adventure</b> — corra. É a única fila que passa de 2h."},
+    {t:"9h50", p:"<b>VelociCoaster</b>, do outro lado do lago (Jurassic Park)."},
+    {t:"10h40", p:"<b>Forbidden Journey</b> + Flight of the Hippogriff em Hogsmeade."},
+    {t:"11h40", p:"<b>Hogwarts Express</b> Hogsmeade → King's Cross. Vale como atração, não só transporte."},
+    {t:"12h15", p:"<b>Diagon Alley:</b> Escape from Gringotts. Almoce no Leaky Cauldron ou pegue uma Butterbeer gelada."},
+    {t:"14h00", p:"<b>Universal Studios:</b> Fast &amp; Furious Hollywood Drift, Rip Ride Rockit, Revenge of the Mummy."},
+    {t:"15h30", p:"<b>Pausa de verdade.</b> Chuva de tarde é quase certa em setembro. Bourne Stuntacular é o melhor lugar para esperar passar: 25 min sentado."},
+    {t:"17h00", p:"<b>Transformers, MEN IN BLACK, Simpsons</b> — as filas caem forte a partir daqui."},
+    {t:"18h30", p:"<b>Hogwarts Express de volta</b> para o Islands (o trajeto tem cena diferente na volta)."},
+    {t:"19h15", p:"<b>Hulk</b>, <b>Spider-Man</b>, <b>Jurassic World River Adventure</b> com fila curta."},
+    {t:"20h20", p:"<b>Se Hagrid's falhou de manhã</b>, esta é a segunda chance: entre na fila até 20h50."}
+  ],
+  atts:[
+    {n:"Hagrid's Magical Creatures Motorbike Adventure", z:"IOA · Hogsmeade", prio:10, hist:95, win:"cedo", tag:"Sem Express", m:"hagrid"},
+    {n:"VelociCoaster",                  z:"IOA · Jurassic", prio:9, hist:70, win:"cedo", tag:"Express", m:"velocicoaster"},
+    {n:"Harry Potter and the Forbidden Journey", z:"IOA · Hogsmeade", prio:8, hist:50, tag:"Express", m:"forbidden journey"},
+    {n:"The Incredible Hulk Coaster",     z:"IOA · Super Hero", prio:8, hist:45, win:"noite", tag:"Express", m:"hulk"},
+    {n:"Jurassic World River Adventure",  z:"IOA · Jurassic", prio:6, hist:40, win:"noite", tag:"Express", m:"river adventure"},
+    {n:"Amazing Adventures of Spider-Man",z:"IOA · Super Hero", prio:7, hist:40, tag:"Express", m:"spider-man"},
+    {n:"Skull Island: Reign of Kong",     z:"IOA · Skull Island", prio:6, hist:35, tag:"Express", m:"reign of kong"},
+    {n:"Doctor Doom's Fearfall",          z:"IOA · Super Hero", prio:4, hist:30, tag:"Express", m:"doom"},
+    {n:"Flight of the Hippogriff",        z:"IOA · Hogsmeade", prio:4, hist:35, tag:"Express", m:"hippogriff"},
+    {n:"Popeye &amp; Bluto's Bilge-Rat Barges", z:"IOA · Toon", prio:5, hist:35, tag:"Express", m:"bilge"},
+    {n:"Hogwarts Express — Hogsmeade Station", z:"IOA · Hogsmeade", prio:8, hist:30, tag:"Park-to-Park", m:"hogsmeade station"},
+    {n:"Harry Potter and the Escape from Gringotts", z:"USF · Diagon Alley", prio:9, hist:60, tag:"Express", m:"gringotts"},
+    {n:"Hogwarts Express — King's Cross Station", z:"USF · Diagon Alley", prio:8, hist:30, tag:"Park-to-Park", m:"king's cross"},
+    {n:"Fast &amp; Furious: Hollywood Drift", z:"USF · Production", prio:8, hist:60, tag:"Express", m:"hollywood drift"},
+    {n:"Hollywood Rip Ride Rockit",       z:"USF · Production", prio:7, hist:45, tag:"Express", m:"rip ride rockit"},
+    {n:"Revenge of the Mummy",            z:"USF · New York", prio:8, hist:40, tag:"Express", m:"mummy"},
+    {n:"Transformers: The Ride 3D",       z:"USF · Production", prio:7, hist:40, win:"noite", tag:"Express", m:"transformers"},
+    {n:"MEN IN BLACK Alien Attack",       z:"USF · World Expo", prio:6, hist:35, win:"noite", tag:"Express", m:"men in black"},
+    {n:"The Simpsons Ride",               z:"USF · Springfield", prio:5, hist:35, win:"noite", tag:"Express", m:"simpsons ride"},
+    {n:"Villain-Con Minion Blast",        z:"USF · Minion Land", prio:5, hist:35, tag:"Express", m:"villain-con"},
+    {n:"Despicable Me Minion Mayhem",     z:"USF · Minion Land", prio:5, hist:40, tag:"Express", m:"minion mayhem"},
+    {n:"E.T. Adventure",                  z:"USF · Woody", prio:5, hist:35, tag:"Express", m:"e.t."},
+    {fixed:true, n:"The Bourne Stuntacular",          z:"USF · Production", prio:7, hist:20, tag:"Show", m:"bourne"}
+  ]
+},
+{
+  id:"d22", date:"2026-09-22", dow:"Terça-feira", label:"Epic Universe", accent:"#6B3FA0",
+  park:"Universal Epic Universe", hours:"Previsto 9h00 – 21h00 · chegar 8h00",
+  parks:[{dest:"universal orlando", name:"epic universe"}],
+  flags:[
+    {k:"warn", t:"O dia mais difícil da viagem", d:"A soma das filas de todas as atrações do Epic passa de 9 horas em dia médio. Sem plano, dá para sair com 5 brinquedos feitos em 12 horas de parque."},
+    {k:"tip", t:"A jogada principal: ande contra a multidão", d:"Quase todo mundo vira à esquerda (Super Nintendo World) ou à direita (Ministry of Magic) na abertura. Vocês vão para <b>Dark Universe</b> e <b>Isle of Berk</b>, que ficam quase vazios nos primeiros 90 min."},
+    {k:"tip", t:"Battle at the Ministry é o último brinquedo do dia", d:"A mediana da fila dele cai cerca de 70% na última hora antes de fechar. De manhã passa de 2h; às 20h fica em 40-60 min."},
+    {k:"warn", t:"Epic é o único parque onde o Express é single-use", d:"Não existe versão ilimitada, e hotel da Universal não dá Express aqui. Se comprar, use nos quatro maiores: Ministry, Mario Kart, Mine-Cart e Stardust."}
+  ],
+  sched:[
+    {t:"7h45", p:"<b>Sair.</b> ~10 min de carro. Entrada pela Epic Blvd, é um complexo separado do Universal principal."},
+    {t:"8h05", p:"<b>Estacionar e caminhar.</b> A caminhada do estacionamento até a portaria é longa e sem sombra — leve água."},
+    {t:"8h30", p:"<b>Portaria.</b> Fique do lado <b>direito</b> da fila: a entrada do Celestial Park empurra melhor para Dark Universe."},
+    {t:"9h00", p:"<b>Monsters Unchained: The Frankenstein Experiment.</b> Carrega rápido e é a melhor atração do parque."},
+    {t:"9h40", p:"<b>Curse of the Werewolf</b>, ao lado."},
+    {t:"10h10", p:"<b>Isle of Berk:</b> Hiccup's Wing Gliders e Dragon Racer's Rally (este não tem Express)."},
+    {t:"11h15", p:"<b>Stardust Racers</b> no Celestial Park. Melhor montanha-russa do parque."},
+    {t:"12h00", p:"<b>Almoço cedo:</b> Pizza Moon ou Das Stakehaus. Comer antes das 12h30 economiza 30 min de fila."},
+    {t:"13h00", p:"<b>Super Nintendo World.</b> Mine-Cart Madness primeiro, Mario Kart depois. Compre a <b>Power-Up Band</b> só se tiver criança — os desafios comem 1h."},
+    {t:"15h30", p:"<b>Yoshi's Adventure</b> e as atividades interativas do Nintendo World enquanto passa a chuva."},
+    {t:"17h00", p:"<b>Show:</b> The Untrainable Dragon (Isle of Berk) ou Le Cirque Arcanus (Ministry). Ar-condicionado e descanso."},
+    {t:"18h30", p:"<b>Jantar</b> e volta ao que ficou faltando — as filas começam a cair."},
+    {t:"19h45", p:"<b>Harry Potter and the Battle at the Ministry.</b> Entrar na fila entre 19h45 e 20h40."},
+    {t:"21h00", p:"<b>Celestial Park à noite</b> na saída — as fontes coreografadas são o melhor momento do parque."}
+  ],
+  atts:[
+    {n:"Harry Potter and the Battle at the Ministry", z:"Ministry of Magic", prio:10, hist:110, win:"noite", tag:"Express", m:"battle at the ministry"},
+    {n:"Mario Kart: Bowser's Challenge", z:"Super Nintendo", prio:9, hist:85, tag:"Express", m:"mario kart"},
+    {n:"Donkey Kong Mine-Cart Madness", z:"Super Nintendo", prio:9, hist:85, tag:"Express", m:"mine-cart"},
+    {n:"Stardust Racers",               z:"Celestial Park", prio:9, hist:55, tag:"Express", m:"stardust"},
+    {n:"Hiccup's Wing Gliders",         z:"Isle of Berk",   prio:8, hist:55, win:"cedo", tag:"Express", m:"wing gliders"},
+    {n:"Monsters Unchained: The Frankenstein Experiment", z:"Dark Universe", prio:9, hist:45, win:"cedo", tag:"Express", m:"monsters unchained"},
+    {n:"Curse of the Werewolf",         z:"Dark Universe",  prio:7, hist:40, win:"cedo", tag:"Express", m:"werewolf"},
+    {n:"Dragon Racer's Rally",          z:"Isle of Berk",   prio:5, hist:40, tag:"Sem Express", m:"dragon racer"},
+    {n:"Yoshi's Adventure",             z:"Super Nintendo", prio:5, hist:40, tag:"Express", m:"yoshi"},
+    {n:"Fyre Drill",                    z:"Isle of Berk",   prio:5, hist:35, tag:"Express", m:"fyre drill"},
+    {n:"Constellation Carousel",        z:"Celestial Park", prio:4, hist:20, tag:"Express", m:"constellation"},
+    {fixed:true, n:"The Untrainable Dragon",        z:"Isle of Berk",   prio:7, hist:15, tag:"Show", m:"untrainable dragon"},
+    {fixed:true, n:"Le Cirque Arcanus",             z:"Ministry of Magic", prio:7, hist:20, tag:"Show", m:"cirque arcanus"}
+  ]
+}
+];
+
+/* =========================================================================
+   ESTADO
+   ========================================================================= */
+const API = "https://api.themeparks.wiki/v1";
+let current = 0;
+let live = {};            // nome normalizado -> {wait, status}
+let liveStamp = null;
+let liveError = null;
+let done = loadDone();
+
+function loadDone(){
+  try{ return JSON.parse(localStorage.getItem("orl26done") || "{}"); }
+  catch(e){ return {}; }
+}
+function saveDone(){
+  try{ localStorage.setItem("orl26done", JSON.stringify(done)); }catch(e){}
+}
+
+const idOf = n => (n||"").replace(/[^a-zA-Z0-9]/g,"");
+
+const norm = s => (s||"").toString().toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/&amp;/g,"&").replace(/[^a-z0-9]+/g," ").trim();
+
+function orlandoHour(){
+  try{
+    const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hour12:false}).format(new Date());
+    return parseInt(p,10);
+  }catch(e){ return new Date().getHours(); }
+}
+
+/* =========================================================================
+   BUSCA AO VIVO
+   ========================================================================= */
+let destCache = null;
+async function getDestinations(){
+  if(destCache) return destCache;
+  const r = await fetch(API + "/destinations");
+  if(!r.ok) throw new Error("destinations HTTP " + r.status);
+  const j = await r.json();
+  destCache = j.destinations || [];
+  return destCache;
+}
+
+async function findParkId(destName, parkName){
+  const ds = await getDestinations();
+  const d = ds.find(x => norm(x.name).includes(norm(destName)) || norm(x.slug||"").includes(norm(destName).replace(/ /g,"")));
+  if(!d) throw new Error("destino não encontrado: " + destName);
+  const p = (d.parks||[]).find(x => norm(x.name).includes(norm(parkName)));
+  if(!p) throw new Error("parque não encontrado: " + parkName);
+  return p.id;
+}
+
+async function fetchPark(destName, parkName){
+  const id = await findParkId(destName, parkName);
+  const r = await fetch(API + "/entity/" + id + "/live");
+  if(!r.ok) throw new Error("live HTTP " + r.status);
+  const j = await r.json();
+  const out = {};
+  (j.liveData||[]).forEach(e => {
+    if(e.entityType !== "ATTRACTION" && e.entityType !== "SHOW") return;
+    const q = e.queue || {};
+    const sb = q.STANDBY || q.PAID_STANDBY || null;
+    out[norm(e.name)] = {
+      wait: sb && typeof sb.waitTime === "number" ? sb.waitTime : null,
+      single: q.SINGLE_RIDER && typeof q.SINGLE_RIDER.waitTime === "number" ? q.SINGLE_RIDER.waitTime : null,
+      status: e.status || "UNKNOWN",
+      name: e.name
+    };
+  });
+  return out;
+}
+
+async function refresh(){
+  const btn = document.getElementById("btnRefresh");
+  const lbl = document.getElementById("btnLabel");
+  btn.disabled = true; btn.classList.add("loading"); lbl.textContent = "Buscando…";
+  liveError = null;
+  try{
+    const day = DAYS[current];
+    if(!day.parks.length){
+      liveError = "Este dia não tem parque com filas.";
+    }else{
+      const results = await Promise.all(day.parks.map(p => fetchPark(p.dest, p.name)));
+      live = Object.assign({}, ...results);
+      liveStamp = new Date();
+    }
+  }catch(err){
+    liveError = err.message || "falha na conexão";
+  }
+  btn.disabled = false; btn.classList.remove("loading"); lbl.textContent = "Atualizar filas";
+  render();
+}
+
+/* casa a atração do roteiro com o registro ao vivo */
+function lookup(att){
+  const key = norm(att.m);
+  if(live[key]) return live[key];
+  for(const k in live){ if(k.includes(key)) return live[k]; }
+  return null;
+}
+
+/* =========================================================================
+   MOTOR DE PRIORIDADE
+   ========================================================================= */
+function scoreAttraction(att, prevZone, hour){
+  const l = lookup(att);
+  let wait, source, status = "OPERATING";
+  if(l){
+    status = l.status;
+    if(l.wait !== null && l.wait !== undefined){ wait = l.wait; source = "live"; }
+    else { wait = att.hist; source = "est"; }
+  }else{
+    wait = att.hist; source = "est";
+  }
+
+  // A media historica e a mediana do dia inteiro. De manha e no fim da noite
+  // a fila real fica bem abaixo dela, entao corrigimos a estimativa por horario.
+  let effWait = wait;
+  if(source === "est"){
+    const f = hour < 10 ? 0.35 : hour < 11 ? 0.55 : hour >= 20 ? 0.5 : hour >= 18 ? 0.7 : 1;
+    effWait = Math.round(wait * f);
+  }
+
+  const walk = prevZone && prevZone !== att.z ? 9 : 3;
+  let value = Math.pow(att.prio, 2);
+
+  if(att.win === "cedo"){ value *= hour < 11 ? 1.5 : (hour < 14 ? 1.0 : 0.7); }
+  if(att.win === "noite"){ value *= hour >= 18 ? 1.5 : (hour >= 15 ? 1.05 : 0.55); }
+
+  const closed = status !== "OPERATING";
+  const idx = closed ? -1 : (value * 100) / (effWait + walk + 25);
+
+  return { att, wait, effWait, source, status, closed, idx, walk };
+}
+
+function reasonFor(s, hour){
+  const a = s.att;
+  if(s.closed) return "fechado agora";
+  const bits = [];
+  if(s.wait <= 20) bits.push("fila baixa (" + s.wait + " min)");
+  else if(s.wait >= 70) bits.push("fila alta, mas é prioridade");
+  if(a.win === "cedo" && hour < 11) bits.push("janela da manhã, aproveite agora");
+  if(a.win === "noite" && hour >= 18) bits.push("melhor horário do dia para esta");
+  if(a.win === "noite" && hour < 15) bits.push("deixe para depois das 18h");
+  if(a.tag === "Sem Express") bits.push("Express não vale aqui");
+  if(s.source === "est") bits.push("sem dado ao vivo, usando média de setembro");
+  return bits.join(" · ") || ("espera " + s.wait + " min");
+}
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+function boardHTML(s){
+  if(s.closed){
+    const t = s.status === "DOWN" ? "PARADO" : (s.status === "REFURBISHMENT" ? "REFORMA" : "FECHADO");
+    return '<div class="board shut"><span class="n">'+t+'</span></div>';
+  }
+  const est = s.source === "est";
+  let delta = "";
+  if(!est && s.att.hist > 0){
+    const d = s.wait - s.att.hist;
+    if(Math.abs(d) >= 10){
+      delta = '<span class="delta '+(d>0?"up":"down")+'">'+(d>0?"▲ +":"▼ ")+d+' vs média</span>';
+    }
+  }
+  return '<div class="board '+(est?"est":"")+'">'
+       + '<span class="n">'+s.wait+'</span>'
+       + '<span class="u">'+(est?"est. min":"min")+'</span>'
+       + delta + '</div>';
+}
+
+function rowHTML(s, rank, hour, showWhy){
+  const a = s.att;
+  const id = idOf(a.n);
+  const isDone = !!done[id];
+  const chips = [];
+  chips.push('<span class="chip">'+a.z+'</span>');
+  if(a.tag){
+    const cls = /Sem Express/.test(a.tag) ? "chip no" : (/LL Single|LL Multi|Express/.test(a.tag) ? "chip pay" : "chip");
+    chips.push('<span class="'+cls+'">'+a.tag+'</span>');
+  }
+  const l = lookup(a);
+  if(l && l.single !== null && l.single !== undefined) chips.push('<span class="chip">single rider '+l.single+'m</span>');
+
+  return '<li class="row '+(isDone?"done":"")+'">'
+    + '<div class="rank '+(rank<=3?"top":"")+'">'+(rank||"·")+'</div>'
+    + '<div><span class="nm">'+a.n+'</span>'
+    + '<div class="meta">'+chips.join("")+'</div>'
+    + (showWhy ? '<div class="why">'+reasonFor(s,hour)+'</div>' : '')
+    + '</div>'
+    + '<div class="rowend">'+boardHTML(s)
+    + '<input class="tick" type="checkbox" data-id="'+id+'" '+(isDone?"checked":"")+' aria-label="marcar como feito">'
+    + '</div></li>';
+}
+
+function render(){
+  const day = DAYS[current];
+  const hour = orlandoHour();
+  document.documentElement.style.setProperty("--accent", day.accent);
+
+  // abas
+  document.getElementById("tabs").innerHTML = DAYS.map((d,i)=>
+    '<button class="tab" role="tab" aria-selected="'+(i===current)+'" data-i="'+i+'" style="--tabc:'+d.accent+'">'
+    + '<b>'+d.date.slice(8)+'/'+d.date.slice(5,7)+'</b><span>'+d.label+'</span></button>'
+  ).join("");
+
+  // carimbo
+  const st = document.getElementById("stamp");
+  if(liveError){
+    st.innerHTML = '<em>sem dados ao vivo</em><br>usando médias de setembro';
+    st.title = liveError;
+  }else if(liveStamp){
+    const hh = liveStamp.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    st.innerHTML = 'atualizado ' + hh + '<br>' + Object.keys(live).length + ' atrações';
+  }else{
+    st.innerHTML = 'sem dados ao vivo<br>usando médias de setembro';
+  }
+
+  // pontuação
+  const rides = day.atts.filter(a => !a.fixed);
+  const shows = day.atts.filter(a => a.fixed);
+  const scored = rides.map(a => scoreAttraction(a, null, hour));
+  const isDone = s => !!done[idOf(s.att.n)];
+
+  // Nada some da tela: o que já foi feito desce para o fim, riscado, e volta se
+  // você desmarcar. Só o bloco "Vá agora" ignora o que já está feito.
+  const todo  = scored.filter(s => !s.closed && !isDone(s)).sort((a,b)=> b.idx - a.idx);
+  const shut  = scored.filter(s =>  s.closed && !isDone(s));
+  const ready = scored.filter(isDone).sort((a,b)=> b.idx - a.idx);
+  const next  = todo.slice(0,5);
+  const rest  = todo.slice(5).concat(shut, ready);
+  const nDone = ready.length + shows.filter(a => done[idOf(a.n)]).length;
+  const nAll  = day.atts.length;
+
+  let html = "";
+
+  // cabeçalho do dia
+  html += '<section class="panel dayhead"><div class="body">'
+    + '<p class="when">'+day.dow+' · '+day.date.split("-").reverse().join("/")+'</p>'
+    + '<h2 class="park" style="font-family:var(--disp)">'+day.park+'</h2>'
+    + '<p class="hours">'+day.hours+'</p>'
+    + day.flags.map(f=>'<div class="flag '+f.k+'"><div><b>'+f.t+'</b>'+f.d+'</div></div>').join("")
+    + '</div></section>';
+
+  // próximas paradas
+  if(day.atts.length){
+    html += '<section class="panel"><h2>Vá agora <small>'+String(hour).padStart(2,"0")+'h em Orlando</small></h2>'
+      + '<ul class="rows">'
+      + (next.length ? next.map((s,i)=>rowHTML(s,i+1,hour,true)).join("")
+                     : '<li class="row"><div class="rank">·</div><div><span class="nm">Tudo feito neste parque.</span>'
+                       + '<div class="why">Os itens continuam listados abaixo, riscados. Desmarque qualquer um para ele voltar para cá.</div></div><div></div></li>')
+      + '</ul></section>';
+
+    html += '<section class="panel"><h2>Resto do parque'
+      + '<small>' + nDone + ' de ' + nAll + ' feitos</small>'
+      + (nDone ? '<button class="undo" id="btnUndo">Desmarcar tudo</button>' : '')
+      + '</h2><ul class="rows">'
+      + rest.map(s=>rowHTML(s,null,hour,false)).join("")
+      + '</ul>'
+      + '<div class="legend"><span class="chip pay">precisa pagar à parte</span><span class="chip no">não tem fila paga</span><span class="chip">área do parque</span></div>'
+      + '</section>';
+  }
+
+  if(shows.length){
+    html += '<section class="panel"><h2>Horário fixo <small>não entram no cálculo de fila</small></h2><ul class="rows">'
+      + shows.map(a=>{
+          const id = idOf(a.n);
+          return '<li class="row '+(done[id]?"done":"")+'"><div class="rank">·</div>'
+            + '<div><span class="nm">'+a.n+'</span><div class="meta"><span class="chip">'+a.z+'</span>'
+            + (a.tag?'<span class="chip pay">'+a.tag+'</span>':'')+'</div></div>'
+            + '<div class="rowend"><input class="tick" type="checkbox" data-id="'+id+'" '
+            + (done[id]?"checked":"")+' aria-label="marcar como feito"></div></li>';
+        }).join("")
+      + '</ul></section>';
+  }
+
+  // plano fixo
+  html += '<section class="panel"><h2>Plano do dia <small>ponto de partida</small></h2><ul class="sched">'
+    + day.sched.map(x=>'<li><time>'+x.t+'</time><p>'+x.p+'</p></li>').join("")
+    + '</ul></section>';
+
+  document.getElementById("app").innerHTML = html;
+
+  document.querySelectorAll(".tab").forEach(b=> b.onclick = ()=>{
+    current = +b.dataset.i; live = {}; liveStamp = null; liveError = null;
+    render(); window.scrollTo({top:0,behavior:"smooth"});
+  });
+  const undo = document.getElementById("btnUndo");
+  if(undo) undo.onclick = ()=>{ day.atts.forEach(a => delete done[idOf(a.n)]); saveDone(); render(); };
+  document.querySelectorAll(".tick").forEach(c=> c.onchange = ()=>{
+    done[c.dataset.id] = c.checked; saveDone(); render();
+  });
+}
+
+document.getElementById("btnRefresh").onclick = refresh;
+render();
+</script>
+</body>
+</html>
